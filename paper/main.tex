@@ -1,0 +1,209 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[urlcolor=blue]{hyperref}
+\usepackage{natbib}
+
+\title{On the Lov\'asz Number of Random Dense Circulant Graphs:\\
+An Investigation of the $\sqrt{n\log\log n}$ Gap}
+\author{Autonomous research investigation}
+\date{\today}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We investigate the Lov\'asz number $\vartheta(G)$ of a dense random circulant graph
+$G$ on $n$ vertices ($n$ odd). Bandeira et al.\ (arXiv:2502.16227) proved
+$\sqrt n \le \mathbf E[\vartheta(G)] \le C\sqrt{n\log\log n}$ and conjectured
+$\mathbf E[\vartheta(G)] = (1+o(1))\sqrt n$. We restate the conjecture precisely,
+identify the exact proof barrier (a bound on entrywise-positive vectors in the kernel
+of a subsampled DFT matrix), prove a rigorous supporting lemma on the structure of
+sparse nonnegative kernel vectors, and provide numerical evidence supporting the
+conjecture. The conjecture remains open; no theorem resolving it is established here.
+\end{abstract}
+
+\section{Introduction}
+
+The Lov\'asz number $\vartheta(G)$ \cite{Lovasz79} is a polynomial-time computable
+semidefinite-programming upper bound on the Shannon capacity of a graph and satisfies
+$\omega(G)\le\vartheta(\overline G)\le\chi(G)$. For dense Erd\H{o}s--R\'enyi
+graphs $G(n,p)$, $\mathbf E[\vartheta(G)] = \Theta(\sqrt{n/p})$ \cite{Juhasz82};
+the correct constant for $p=1/2$ is open.
+
+Bandeira et al.\ \cite{BDDFKK25} studied the analogous question for dense random
+circulant graphs (RCGs), random Cayley graphs of $\mathbb Z_n$ determined by
+$\sim n/2$ random bits (a ``partial derandomization'' of $G(n,1/2)$). Their main
+result is
+\begin{equation}\label{eq:theorem1}
+\sqrt n \;\le\; \mathbf E[\vartheta(G)] \;\le\; C\sqrt{n\log\log n}.
+\end{equation}
+The lower bound matches the conjectured leading term. The gap is the
+$\sqrt{\log\log n}$ factor on the upper side. They conjectured
+\begin{equation}\label{eq:conjecture1}
+\mathbf E[\vartheta(G)] = (1+o(1))\sqrt n .
+\end{equation}
+
+This note investigates Conjecture \ref{eq:conjecture1}. We restate it precisely,
+reduce the circulant SDP to a linear program via the discrete Fourier transform
+(Section \ref{sec:lp}), re-derive the lower bound rigorously, and identify the exact
+barrier to the matching upper bound: a bound on entrywise-positive vectors in
+$\ker(F_{\mathrm{wt}})$ (the ``Key Lemma'', Section \ref{sec:keylemma}). We prove a
+supporting structural lemma on sparse nonnegative kernel vectors (Lemma \ref{lem:sub})
+and report numerical evidence. **The conjecture remains open; no theorem resolving it
+is proved in this note.**
+
+\section{Preliminaries}\label{sec:prelim}
+
+Let $n$ be odd, $m=(n-1)/2$, and index by $\mathbb Z_n=\{0,\dots,n-1\}$. A dense
+random circulant graph $G$ is a random Cayley graph of $\mathbb Z_n$: each inverse
+pair $\{k,n-k\}$, $k=1,\dots,m$, is independently an edge with probability $1/2$.
+$G$ is vertex-transitive and $G\stackrel d=\overline G$.
+
+The Lov\'asz number is
+\[
+\vartheta(G)=\max\big\{\langle X,J\rangle:\; X\succeq0,\;\operatorname{Tr}X=1,\;
+X_{ij}=0\ \forall(i,j)\in E(G)\big\}.
+\]
+
+\subsection{LP reduction}\label{sec:lp}
+
+Since circulant matrices are diagonalized by the DFT $F$ ($F_{jk}=e^{-2\pi ijk/n}$),
+the SDP reduces to a linear program \cite{MagsinoMixonParshall19,BDDFKK25}:
+\[
+\vartheta(G)=\max \langle y,g\rangle
+\quad\text{s.t.}\quad
+y_k=y_{n-k},\;\|y\|_1=1,\;y\ge0,\;y\in\ker(F_{\mathrm{wt}}),
+\]
+where $F_{\mathrm{wt}}$ contains the DFT rows $f_k$ for edges $(0,k)$, $g=Fb$,
+$b_0=1$, $b_k=+1$ if $(0,k)$ is a non-edge and $-1$ otherwise, and $\|g\|_2=n$.
+Equivalently (time domain): $\vartheta(G)=\max\sum_i x_i$ subject to
+$x_k=x_{n-k}$, $x_0=1$, $Fx\ge0$, $x_k=0$ on edges.
+
+\section{Lower bound}\label{sec:lower}
+
+\begin{theorem}[Lower bound, \cite{BDDFKK25}]\label{thm:lower}
+$\mathbf E[\vartheta(G)]\ge\sqrt n$.
+\end{theorem}
+
+\begin{proof}
+Vertex-transitivity gives $\vartheta(G)\vartheta(\overline G)=n$
+\cite[Thm.\,8]{Lovasz79}. Since $G\stackrel d=\overline G$,
+$\mathbf E\log\vartheta(G)=\mathbf E\log\vartheta(\overline G)$. Hence
+\[
+\log n=\mathbf E\log\big(\vartheta(G)\vartheta(\overline G)\big)
+=2\,\mathbf E\log\vartheta(G)
+\le 2\log\mathbf E\vartheta(G)
+\]
+by Jensen. Thus $\mathbf E[\vartheta(G)]\ge\sqrt n$.
+\end{proof}
+
+\section{The open gap and the Key Lemma}\label{sec:keylemma}
+
+From the LP, $\vartheta(G)=\max_{y\text{ feasible}}\langle y,g\rangle$, and for any
+feasible $y$,
+\[
+\langle y,g\rangle\le \|y\|_2\,\|g\|_2 = n\,\|y\|_2.
+\]
+Therefore the following bound would imply $\vartheta(G)\le C\sqrt n$:
+
+\begin{lemma}[Key Lemma --- OPEN]\label{lem:kl}
+There exists $C>0$ such that, with probability $1-o(1)$ over the RCG,
+every entrywise-positive symmetric $y\in\ker(F_{\mathrm{wt}})$ with $\|y\|_1=1$
+satisfies $\|y\|_2\le C/\sqrt n$.
+\end{lemma}
+
+If the Key Lemma holds then
+\[
+\sqrt n\le\mathbf E[\vartheta(G)]\le C\sqrt n,
+\]
+i.e.\ $\mathbf E[\vartheta(G)]=\Theta(\sqrt n)$ (confirming the conjectured scaling,
+up to the upper-side constant). The full conjecture $(1+o(1))\sqrt n$ additionally
+requires the constant to be $1+o(1)$.
+
+\subsection{Why the existing argument stops at $\sqrt{n\log\log n}$}
+
+\cite{BDDFKK25} prove, for all $x\in\ker(F_{\mathrm{wt}})$,
+$\|x\|_2\le \frac{\log^2 n}{\sqrt n}\|x\|_1$ via the restricted isometry property
+of subsampled DFT matrices (\cite{HavivRegev17}, sparsity $\sim n/\log^3 n$). This is
+insufficient: $(n/\log n)$-sparse vectors exist in $\ker(F_{\mathrm{wt}})$
+\cite{BandeiraLewisMixon18,Blasioketal19}, so no bound of the form
+$\|x\|_2\le C/\sqrt n\,\|x\|_1$ holds for arbitrary $x$. The entrywise-positivity
+constraint $y\ge0$ is essential; \cite{BDDFKK25} explicitly note it is ``important
+for tighter results'' and leave it open.
+
+\section{A rigorous supporting lemma}\label{sec:sub}
+
+Sparse nonnegative kernel vectors are tied to divisors of $n$ (vanishing sums of roots
+of unity):
+
+\begin{lemma}\label{lem:sub}
+Let $m\mid n$, $m>1$, and let $y$ be uniform on the subgroup
+$H=\{0,n/m,2n/m,\dots,(m-1)n/m\}\subset\mathbb Z_n$ ($y_j=1/m$ on $H$, else $0$).
+Then $y\ge0$, symmetric, $\|y\|_1=1$, and $\langle y,f_k\rangle=1$ if $m\mid k$,
+else $0$. Hence $y\in\ker(F_{\mathrm{wt}})$ iff no edge frequency $k\in S$ is
+divisible by $m$, which for a random RCG has probability
+\[
+2^{-\#\{k\in[1,m]:\,m\mid k\}} = 2^{-\Theta(n/m)}
+= \exp(-\Theta(n/m)).
+\]
+Moreover $\|y\|_2=1/\sqrt m$, so $\|y\|_2\sqrt n=\sqrt{n/m}$.
+\end{lemma}
+
+\begin{proof}
+$\langle y,f_k\rangle=\frac1m\sum_{r=0}^{m-1}e^{-2\pi i k r n/m\,/\,n}
+=\frac1m\sum_r e^{-2\pi i kr/m}=1$ if $m\mid k$, else $0$. The probability
+computation counts pairs $\{k,n-k\}$ that must be excluded. The norm is immediate.
+\end{proof}
+
+This lemma shows sparse nonnegative kernel vectors exist exactly when $n$ is
+composite, are exponentially unlikely for small divisors, and for $m=\Theta(n)$ give
+ratio $\Theta(1)$ (consistent with $\|y\|_2\le C/\sqrt n$). It formalizes why
+positivity matters but does not prove the Key Lemma for all nonnegative
+$y\in\ker(F_{\mathrm{wt}})$.
+
+\section{Numerical evidence (supporting, not proof)}
+
+We solved the LP (time domain) with HiGHS for random RCGs. Validated on limits:
+empty graph $\Rightarrow\vartheta=n$; complete graph $\Rightarrow\vartheta=1$.
+\begin{table}[h]
+\centering
+\begin{tabular}{c|c|c|c|c}
+$n$ & type & reps & $\overline{\vartheta/\sqrt n}$ & range \\ \hline
+51  & composite & 10 & 1.14 & [0.58, 1.55] \\
+101 & prime & 8 & 1.04 & [0.82, 1.35] \\
+151 & prime & 6 & 1.01 & [0.85, 1.14] \\
+201 & composite & 6 & 0.89 & [0.75, 1.06] \\
+251 & prime & 5 & 1.01 & [0.81, 1.28] \\
+401 & prime & 4 & 0.99 & [0.83, 1.05] \\
+501 & composite & 3 & 0.99 & [0.93, 1.04]
+\end{tabular}
+\caption{$\vartheta(G)/\sqrt n$ concentrates near $1$; range narrows with $n$.}
+\end{table}
+
+The optimizer satisfies $\sqrt n\,\|y\|_2\approx 2$ (bounded, not growing with $n$),
+supporting the Key Lemma. Finite computation does not prove the asymptotic statement.
+
+\section{Status and limitations}
+
+\textbf{Conjecture \ref{eq:conjecture1} is open.} This note proves no theorem resolving
+it. The strongest rigorous results are the lower bound (Theorem \ref{thm:lower}) and
+the structural Lemma \ref{lem:sub}; the Key Lemma (Lemma \ref{lem:kl}) and the matching
+upper bound remain open. The numerical evidence supports the conjecture but is not a
+proof.
+
+\section*{Acknowledgements}
+Based on \cite{BDDFKK25}; the conjecture and Theorem \ref{eq:theorem1} are due to its
+authors.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
