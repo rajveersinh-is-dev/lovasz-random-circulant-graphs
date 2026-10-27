@@ -47,10 +47,37 @@ Lower bound matches conjecture's leading term (constant 1). The OPEN GAP is the 
 - Frankl union-closed sets conjecture: famous, hard, low attack-route plausibility.
 - Antimagic tree conjecture: combinatorial but full proof likely out of reach.
 
-### Next steps
-1. Create GitHub repo + local structure (Phase 1 closeout).
-2. Write problem dossier (Phase 3).
-3. Reconstruct state of the art; read BBD+25 fully (done for core), dependency map (Phase 4).
-4. Strategy generation: (a) positivity-kernel lemma, (b) dual certificate, (c) number-theoretic handling of composite n (Phase 5).
-5. Computational exploration of key lemma (Phase 7).
-6. Proof attempt + adversarial review (Phases 6, 10).
+### Closeout (Phases 13-15, 2026-10-27)
+
+**FINAL VERDICT: Unresolved research.** Conjecture 1 (E[theta(G)] = (1+o(1)) sqrt n
+for dense random circulant graphs) remains OPEN. No theorem resolving it was proved.
+
+What was done:
+- Precise problem dossier (docs/problem_statement.md).
+- State of the art + dependency map (docs/literature_review.md).
+- Proof ledger with every claim status-labeled (docs/proof_ledger.md).
+- Lower bound E[theta] >= sqrt n re-derived rigorously (proofs/main_proof.md).
+- Key Lemma identified as the exact barrier; Corollary (Key Lemma => Theta(sqrt n))
+  stated as conditional.
+- Lemma F (rigorous, this work): sparse nonnegative kernel vectors tied to divisors
+  of n / vanishing sums of roots of unity (proofs/lemmas.md).
+- Novelty audit (docs/novelty_audit.md): no advance over Bandeira et al. 2025 besides
+  Lemma F + computation.
+- Three-persona adversarial review (docs/adversarial_reviews.md): all agree no theorem
+  proved; all objections unresolved.
+- Computational evidence (experiments/src): theta/sqrt n ~ 1 for n=51..501, prime and
+  composite; optimizer sqrt(n)||y||_2 bounded ~2. LP validated vs empty/complete limits.
+- Manuscript draft (paper/main.tex + references.bib), clearly labeled open/unresolved.
+- FINAL_REPORT.md with honest S-tier assessment (weighted ~2.8, not S-tier).
+
+**GitHub delivery (verified):**
+- Repo: https://github.com/rajveersinh-is-dev/lovasz-random-circulant-graphs (PRIVATE)
+- Branch: master; remote origin set.
+- Final commit: 7ca9c7ffce6f38952f06ff4d5850c6a64b1bd77c
+- `git push -u origin master`: succeeded (master -> master).
+- `git ls-remote origin master` = 7ca9c7ff... == local `git rev-parse master`. VERIFIED MATCH.
+- `gh api repos/.../contents`: all files/directories present on remote. VERIFIED.
+
+**Honest assessment:** computation supports but does not prove the conjecture; the Key
+Lemma is unproved; the work is preserved as an honest open investigation, not a
+completed proof. No claim of S-tier or of a resolved theorem is made.
